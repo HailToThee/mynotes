@@ -158,3 +158,4 @@ $$
 - **训练阶段：** 利用 Teacher Forcing 并行监督多个 Chunk。
 - **推理阶段：** 沿时间方向依次生成 Chunk，每个 Chunk 内进行 Flow Matching。
 
+

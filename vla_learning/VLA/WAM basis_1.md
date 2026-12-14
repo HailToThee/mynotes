@@ -18,7 +18,7 @@ question: is it necessary to predict future image during inference?
 ![[representative_wam_paradigms.png]]![[fastwam_arc.png]]```
 ```
 Model Structure:
-During inference, Fast-WAM does not explicitly generate future observations. Instead, it keeps only the clean latent tokens of the first observation frame, processes them with the video model in a single forward pass, and uses the resulting latent world representation for direct action generation.
+	During inference, Fast-WAM does not explicitly generate future observations. Instead, it keeps only the clean latent tokens of the first observation frame, processes them with the video model in a single forward pass, and uses the resulting latent world representation for direct action generation.
 ```
 Training objective:
 Like LingBot:

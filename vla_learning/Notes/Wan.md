@@ -6,13 +6,15 @@ training data splits and selection...(先low resolution --> high resolution for 
 
 类似于传统VAE的架构，但是其中需要address几个问题:
 
-![[wanVAE2.png]]其一：视频具有时序性，传统VAE只是用来生成图片的
+![[wanVAE2.png]]
+
+其一：视频具有时序性，传统VAE只是用来生成图片的
 其二：视频的多个frame和high resolution导致计算开销很大，导致很难让VAE自动地scale到长视频序列
 其三：如果要生成连续一致的视频，时序性尤其重要，但这也引入了额外的开销
 
 ![[wanVAE3.png]]
 
-**时序性的引入**: 类似于Mamba的Causal 3d convolutional layer![[Pasted image 20261031165850.png]]
+**时序性的引入**: 类似于Mamba的Causal 3d convolutional layer![[torch_nn_pad.png]]
 padding_principle
 ```python
 nn.Conv3d: self.padding = (T, H, W)
@@ -35,7 +37,7 @@ class CausalConv3d(nn.Conv3d):
 
 在训练了Wan-VAE用于时序信息的encode之后
 apply一个DiT用于信息的处理，再通过decoder进行预测
-![[Pasted image 20261031170205.png]]在此过程中的形状变化:
+![[wan_arc.png]]在此过程中的形状变化:
 ```python
 print(latent.shape)
 # [B, 1+T/4, H/8, W/8, C]
@@ -54,7 +56,7 @@ loss = F.mse_loss(pred_velocity, target_velocity)
 loss.backward()
 optimizer.step() 
 ```
-所以这里所谓的双向attention实际上是对一个[(1+T/4) * H / 16 * W / 16, C]进行self-attn
+所以这里的双向attention实际上是对一个[(1+T/4) * H / 16 * W / 16, C]进行self-attn
 这意味着任意一个patch都能attn到整个视频
 
 视频迁移的调研，因为实际上human->robot和视频迁移是很像的，但是还有一个问题就是这个过程怎么变得更快。

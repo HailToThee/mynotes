@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+  <title id="title">Roofline model</title>
+  <desc id="desc">A log-log plot of attainable performance against arithmetic intensity, with a memory-bound slope and a compute-bound ceiling.</desc>
+  <rect width="900" height="560" fill="#fbf8f1"/>
+  <g font-family="Avenir Next, Segoe UI, Arial, sans-serif" fill="#3a352d">
+    <!-- plot frame -->
+    <rect x="90" y="60" width="740" height="400" fill="#fffdf8" stroke="#d8cdbb" stroke-width="1.5"/>
+    <!-- grid -->
+    <g stroke="#eadfce" stroke-width="1">
+      <line x1="90" y1="140" x2="830" y2="140"/>
+      <line x1="90" y1="220" x2="830" y2="220"/>
+      <line x1="90" y1="300" x2="830" y2="300"/>
+      <line x1="90" y1="380" x2="830" y2="380"/>
+      <line x1="238" y1="60" x2="238" y2="460"/>
+      <line x1="386" y1="60" x2="386" y2="460"/>
+      <line x1="534" y1="60" x2="534" y2="460"/>
+      <line x1="682" y1="60" x2="682" y2="460"/>
+    </g>
+    <!-- memory roof: P = 10 I, from I=0.1,P=1 to I=10,P=100 -->
+    <line x1="90" y1="460" x2="386" y2="60" stroke="#c96442" stroke-width="4"/>
+    <!-- compute roof -->
+    <line x1="386" y1="60" x2="830" y2="60" stroke="#8a6f4d" stroke-width="4"/>
+    <!-- ridge point -->
+    <circle cx="386" cy="60" r="6" fill="#9d4527" stroke="#fbf8f1" stroke-width="2"/>
+    <line x1="386" y1="60" x2="386" y2="460" stroke="#9d4527" stroke-dasharray="5 6" stroke-width="1.5"/>
+    <!-- labels -->
+    <text x="120" y="96" font-size="17" font-weight="700" fill="#9d4527">Compute-bound</text>
+    <text x="120" y="120" font-size="14" fill="#6f685b">performance capped by peak FLOP/s</text>
+    <text x="470" y="430" font-size="17" font-weight="700" fill="#9d4527">Memory-bound</text>
+    <text x="470" y="452" font-size="14" fill="#6f685b">performance proportional to bytes moved</text>
+    <text x="398" y="44" font-size="13" fill="#9d4527">ridge point</text>
+    <text x="404" y="62" font-size="13" fill="#6f685b">I* = P_peak / BW</text>
+    <!-- roof labels -->
+    <text x="126" y="330" font-size="15" fill="#c96442" transform="rotate(-40 126 330)">P = I · BW</text>
+    <text x="560" y="46" font-size="15" fill="#8a6f4d">P = P_peak</text>
+    <!-- example points -->
+    <circle cx="163" cy="403" r="5" fill="#3a352d"/>
+    <text x="174" y="408" font-size="13">elementwise: I ≈ 0.25</text>
+    <circle cx="700" cy="60" r="5" fill="#3a352d"/>
+    <text x="612" y="82" font-size="13">tiled GEMM: I ≫ I*</text>
+    <!-- axes labels -->
+    <text x="460" y="530" font-size="16" text-anchor="middle">Arithmetic intensity I (FLOP/byte, log scale)</text>
+    <text x="28" y="260" font-size="16" text-anchor="middle" transform="rotate(-90 28 260)">Attainable performance P (FLOP/s, log scale)</text>
+    <!-- ticks -->
+    <g font-size="12" fill="#6f685b">
+      <text x="86" y="480">0.1</text>
+      <text x="230" y="480">0.4</text>
+      <text x="380" y="480">1.6</text>
+      <text x="526" y="480">6.4</text>
+      <text x="674" y="480">25</text>
+      <text x="812" y="480">100</text>
+      <text x="58" y="464">1</text>
+      <text x="52" y="384">4</text>
+      <text x="46" y="304">16</text>
+      <text x="40" y="224">64</text>
+      <text x="34" y="144">256</text>
+      <text x="28" y="64">1k</text>
+    </g>
+  </g>
+</svg>

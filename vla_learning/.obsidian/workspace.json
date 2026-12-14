@@ -46,9 +46,23 @@
               "icon": "lucide-file",
               "title": "IDEA"
             }
+          },
+          {
+            "id": "0baf16ff51be7cba",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "VLA/OpenWAM.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "OpenWAM"
+            }
           }
         ],
-        "currentTab": 2
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -110,7 +124,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 248.85407257080078
   },
   "right": {
     "id": "b30cb0c42ae1e95f",
@@ -215,36 +229,38 @@
       "bases:新建数据库": false
     }
   },
-  "active": "8d11d188deb83a59",
+  "active": "0baf16ff51be7cba",
   "lastOpenFiles": [
-    "Notes/Wan.md",
-    "VLA/LongWAM.md",
-    "VLA/OpenWAM.md",
-    "VLA/Pi series.md",
-    "VLA/In_Context_Learning/Bahavior Prompting Policy.md",
-    "VLA/In_Context_Learning/IDEA.md",
-    "VLA/In_Context_Learning/Zero-WAM.md",
-    "Notes/ELBO.md",
+    "Notes/JEPA Series.md",
     "Notes/Joint Flow Matching and Autoregressive Flow Matching.md",
-    "Pasted image 20261031170205.png",
-    "Pasted image 20261031165850.png",
+    "Notes/Test-time Training(TTT).md",
+    "Notes/Wan.md",
+    "VLA/In_Context_Learning/Bahavior Prompting Policy.md",
+    "VLA/LongWAM.md",
     "VLA/ActionCodec.md",
-    "aem(mamba)-arc.png",
-    "aem(mamba)-algor.png",
-    "longlive-error.png",
-    "longwam-rollout.png",
-    "longlive-error.png",
-    "longlive-streaming.png",
-    "Types_of_dual_denoising_schemes.png",
-    "Pasted image 20261028105547.png",
-    "VLA/未命名.md",
+    "VLA/In_Context_Learning/Zero-WAM.md",
+    "VLA/In_Context_Learning/IDEA.md",
+    "Notes/ELBO.md",
+    "Pasted image 20261125085534.png",
+    "Pasted image 20261125085014.png",
+    "dreamzero_arc.png",
+    "VLA/OpenWAM.md",
+    "VLA/WAM basis_2.md",
+    "VLA/WAM Memory.md",
+    "VLA/WAM basis_1.md",
     "VLA/VLA basis.md",
+    "VLA/RL 100.md",
+    "pi0.5_arc.png",
+    "dreamzero_algor.png",
+    "Pasted image 20261104134519.png",
+    "Pasted image 20261104134802.png",
+    "Types_of_dual_denoising_schemes.png",
+    "Pasted image 20261104101640.png",
+    "wan_arc.png",
+    "VLA/Pi series.md",
     "some_notes/ELBO_.md",
     "Notes",
     "some_notes",
-    "VLA/WAM basis_2.md",
-    "VLA/WAM basis_1.md",
-    "VLA/RL 100.md",
     "VLA/SOP.md",
     "record.md",
     "VLA/In_Context_Learning"

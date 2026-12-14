@@ -1,4 +1,4 @@
-From gradient policy to PPO: https://zhuanlan.zhihu.com/p/614115887
+ q qFrom gradient policy to PPO: https://zhuanlan.zhihu.com/p/614115887
 Flow matching: https://zhuanlan.zhihu.com/p/4116861550
 DDPM: https://zhuanlan.zhihu.com/p/563661713
 DiT: https://zhuanlan.zhihu.com/p/711055614  https://github.com/facebookresearch/DiT
@@ -122,5 +122,6 @@ target:
 $$p_\theta(x^{i+1}, a^{i+1} | x^{\leq i}, a^{\leq i}, c)$$
 joint prediction is factorized into video prediction followed by action decoding:
 $$p_\theta(x^{i+1}, a^{i+1} | x^{\leq i}, a^{\leq i}, c) = p_\theta^{vid}(x^{i+1}| x^{\leq i}, a^{\leq i}, c)*p_\theta^{act}(a^{i+1} | x^{\leq i}, a^{\leq i}, c, x^{i+1}) $$
+
 
 

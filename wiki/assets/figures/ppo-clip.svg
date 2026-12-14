@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="460" viewBox="0 0 820 460" role="img" aria-labelledby="title desc">
+  <title id="title">PPO clipped objective</title>
+  <desc id="desc">The PPO objective as a function of the probability ratio, for positive and negative advantage.</desc>
+  <rect width="820" height="460" fill="#fbf8f1"/>
+  <g font-family="Avenir Next, Segoe UI, Arial, sans-serif" fill="#3a352d">
+    <text x="30" y="36" font-size="20" font-weight="700">PPO clipped objective</text>
+    <text x="30" y="60" font-size="13" fill="#6f685b">The flat regions remove the incentive to move the ratio outside the trust region.</text>
+
+    <!-- plot frame -->
+    <rect x="90" y="80" width="650" height="300" fill="#fffdf8" stroke="#d8cdbb" stroke-width="1.5"/>
+    <!-- clip band -->
+    <rect x="276" y="80" width="186" height="300" fill="#f6e5d8" opacity=".75"/>
+    <line x1="276" y1="80" x2="276" y2="380" stroke="#d9a58f" stroke-dasharray="4 5"/>
+    <line x1="462" y1="80" x2="462" y2="380" stroke="#d9a58f" stroke-dasharray="4 5"/>
+    <text x="369" y="100" font-size="12" text-anchor="middle" fill="#9d4527">trust region</text>
+
+    <!-- axes -->
+    <line x1="90" y1="380" x2="740" y2="380" stroke="#3a352d" stroke-width="1.5"/>
+    <line x1="90" y1="80" x2="90" y2="380" stroke="#3a352d" stroke-width="1.5"/>
+    <line x1="90" y1="230" x2="740" y2="230" stroke="#cdbfa9" stroke-width="1"/>
+
+    <!-- unclipped dashed -->
+    <line x1="90" y1="330" x2="648" y2="150" stroke="#b9a98f" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <line x1="90" y1="130" x2="648" y2="310" stroke="#b9a98f" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+    <!-- clipped A>0: y=r until r=1.2 then flat at 1.2 -->
+    <polyline points="90,330 462,230 462,110 740,110" fill="none" stroke="#c96442" stroke-width="3.5"/>
+    <!-- clipped A<0: flat at -0.8 until r=0.8 then y=-r -->
+    <polyline points="90,310 276,310 276,230 740,330" fill="none" stroke="#8a6f4d" stroke-width="3.5"/>
+
+    <!-- labels -->
+    <text x="500" y="102" font-size="13" fill="#c96442">A &gt; 0 (clipped)</text>
+    <text x="500" y="342" font-size="13" fill="#8a6f4d">A &lt; 0 (clipped)</text>
+    <text x="660" y="160" font-size="12" fill="#8a6f4d">unclipped</text>
+    <text x="660" y="300" font-size="12" fill="#8a6f4d">unclipped</text>
+
+    <!-- ticks -->
+    <g font-size="12" fill="#6f685b">
+      <text x="84" y="400">0.4</text>
+      <text x="270" y="400">0.8</text>
+      <text x="360" y="400">1.0</text>
+      <text x="454" y="400">1.2</text>
+      <text x="580" y="400">1.5</text>
+      <text x="730" y="400">1.8</text>
+      <text x="72" y="384">-1.5</text>
+      <text x="72" y="334">-1.0</text>
+      <text x="72" y="234">0</text>
+      <text x="72" y="134">1.0</text>
+      <text x="72" y="84">1.5</text>
+    </g>
+    <text x="420" y="430" font-size="14" text-anchor="middle">probability ratio r = π_θ(a|s) / π_old(a|s)</text>
+    <text x="26" y="230" font-size="14" text-anchor="middle" transform="rotate(-90 26 230)">clipped objective</text>
+  </g>
+</svg>

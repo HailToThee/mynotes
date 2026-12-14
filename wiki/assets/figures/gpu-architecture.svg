@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">GPU execution and memory hierarchy</title>
+  <desc id="desc">A schematic of the CUDA thread hierarchy, a streaming multiprocessor, and the GPU memory hierarchy.</desc>
+  <rect width="960" height="620" fill="#fbf8f1"/>
+  <g font-family="Avenir Next, Segoe UI, Arial, sans-serif" fill="#3a352d">
+    <text x="40" y="42" font-size="22" font-weight="700">GPU execution and memory hierarchy</text>
+    <text x="40" y="68" font-size="14" fill="#6f685b">A warp is 32 threads; a block runs on one streaming multiprocessor (SM).</text>
+
+    <!-- Thread hierarchy -->
+    <rect x="40" y="95" width="390" height="330" rx="10" fill="#f6efe3" stroke="#d8cdbb"/>
+    <text x="60" y="125" font-size="16" font-weight="700">Thread hierarchy</text>
+    <rect x="62" y="145" width="346" height="250" rx="8" fill="#fffdf8" stroke="#c96442" stroke-width="2"/>
+    <text x="78" y="170" font-size="14" font-weight="700" fill="#9d4527">Grid</text>
+    <rect x="82" y="185" width="306" height="95" rx="6" fill="#f3e1d5" stroke="#d9a58f"/>
+    <text x="96" y="207" font-size="13" font-weight="700">Block (0, 0)</text>
+    <rect x="96" y="218" width="132" height="46" rx="5" fill="#fffdf8" stroke="#cdbfa9"/>
+    <text x="104" y="238" font-size="12">Warp 0</text>
+    <text x="104" y="254" font-size="11" fill="#6f685b">32 threads</text>
+    <rect x="240" y="218" width="132" height="46" rx="5" fill="#fffdf8" stroke="#cdbfa9"/>
+    <text x="248" y="238" font-size="12">Warp 1</text>
+    <text x="248" y="254" font-size="11" fill="#6f685b">32 threads</text>
+    <rect x="82" y="292" width="306" height="42" rx="6" fill="#f6efe3" stroke="#d8cdbb"/>
+    <text x="96" y="318" font-size="13">Block (1, 0) · Block (2, 0) · …</text>
+    <text x="62" y="378" font-size="12" fill="#6f685b">Each thread has a unique (blockIdx, threadIdx).</text>
+
+    <!-- SM -->
+    <rect x="470" y="95" width="450" height="330" rx="10" fill="#f6efe3" stroke="#d8cdbb"/>
+    <text x="490" y="125" font-size="16" font-weight="700">Streaming multiprocessor (SM)</text>
+    <!-- core grid -->
+    <g fill="#f3e1d5" stroke="#c96442" stroke-width="1.2">
+      <rect x="492" y="148" width="26" height="26" rx="3"/><rect x="524" y="148" width="26" height="26" rx="3"/><rect x="556" y="148" width="26" height="26" rx="3"/><rect x="588" y="148" width="26" height="26" rx="3"/><rect x="620" y="148" width="26" height="26" rx="3"/><rect x="652" y="148" width="26" height="26" rx="3"/>
+      <rect x="492" y="180" width="26" height="26" rx="3"/><rect x="524" y="180" width="26" height="26" rx="3"/><rect x="556" y="180" width="26" height="26" rx="3"/><rect x="588" y="180" width="26" height="26" rx="3"/><rect x="620" y="180" width="26" height="26" rx="3"/><rect x="652" y="180" width="26" height="26" rx="3"/>
+    </g>
+    <text x="696" y="168" font-size="13" font-weight="700">FP32 cores</text>
+    <text x="696" y="186" font-size="11" fill="#6f685b">64 per SM (representative)</text>
+    <g fill="#efe5d4" stroke="#b9a98f" stroke-width="1">
+      <rect x="492" y="224" width="52" height="24" rx="3"/><rect x="552" y="224" width="52" height="24" rx="3"/><rect x="612" y="224" width="52" height="24" rx="3"/>
+    </g>
+    <text x="492" y="266" font-size="11" fill="#6f685b">FP64 · INT32 · tensor cores</text>
+    <rect x="492" y="284" width="392" height="40" rx="5" fill="#fffdf8" stroke="#cdbfa9"/>
+    <text x="504" y="309" font-size="12">Registers (65,536 per SM)</text>
+    <rect x="492" y="334" width="392" height="46" rx="5" fill="#fffdf8" stroke="#cdbfa9"/>
+    <text x="504" y="354" font-size="12">Shared memory + L1 cache (128–256 KB)</text>
+    <text x="504" y="371" font-size="11" fill="#6f685b">Shared memory is private to a block and banked.</text>
+
+    <!-- memory hierarchy -->
+    <text x="40" y="470" font-size="16" font-weight="700">Memory hierarchy</text>
+    <g font-size="12">
+      <rect x="40" y="490" width="150" height="46" rx="6" fill="#f3e1d5" stroke="#c96442"/>
+      <text x="58" y="518">Registers / shared</text>
+      <rect x="220" y="490" width="150" height="46" rx="6" fill="#f6efe3" stroke="#cdbfa9"/>
+      <text x="252" y="518">L1 / L2 cache</text>
+      <rect x="400" y="490" width="180" height="46" rx="6" fill="#efe5d4" stroke="#b9a98f"/>
+      <text x="426" y="518">Global memory (HBM)</text>
+      <rect x="610" y="490" width="150" height="46" rx="6" fill="#e8dfcf" stroke="#a99a83"/>
+      <text x="642" y="518">Host (CPU)</text>
+    </g>
+    <g stroke="#c96442" stroke-width="2" fill="none">
+      <line x1="190" y1="513" x2="220" y2="513"/><polygon points="220,513 212,509 212,517" fill="#c96442"/>
+      <line x1="370" y1="513" x2="400" y2="513"/><polygon points="400,513 392,509 392,517" fill="#c96442"/>
+      <line x1="580" y1="513" x2="610" y2="513"/><polygon points="610,513 602,509 602,517" fill="#c96442"/>
+    </g>
+    <text x="40" y="568" font-size="11" fill="#6f685b">Higher bandwidth, smaller capacity</text>
+    <text x="760" y="568" font-size="11" fill="#6f685b">Lower bandwidth, larger capacity</text>
+    <text x="40" y="592" font-size="12" fill="#6f685b">A warp's coalesced 32×4-byte load covers 128 contiguous bytes = four 32-byte sectors.</text>
+  </g>
+</svg>
